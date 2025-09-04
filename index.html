@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Organisation Action Tracker</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+    input, select { width: 100%; border: none; padding: 5px; }
+    .add-btn { margin: 10px 0; padding: 8px 15px; background: #007bff; color: #fff; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Organisation Action Tracker</h2>
+  <button class="add-btn" onclick="addRow()">+ Add Row</button>
+  <table id="actionTable">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Project</th>
+        <th>Department</th>
+        <th>Actionable Point</th>
+        <th>Details</th>
+        <th>Decision Taken</th>
+        <th>Owner</th>
+        <th>CEO Remarks</th>
+        <th>Open / Closed</th>
+        <th>Targeted Closure Date</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    function addRow() {
+      let table = document.getElementById("actionTable").getElementsByTagName("tbody")[0];
+      let newRow = table.insertRow();
+      for (let i = 0; i < 10; i++) {
+        let cell = newRow.insertCell(i);
+        if (i === 8) { // Open / Closed dropdown
+          cell.innerHTML = `<select><option>Open</option><option>Closed</option></select>`;
+        } else {
+          cell.innerHTML = `<input type="text" />`;
+        }
+      }
+    }
+  </script>
+</body>
+</html>
